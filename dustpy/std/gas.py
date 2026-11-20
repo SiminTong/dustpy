@@ -4,6 +4,8 @@ import numpy as np
 import scipy.sparse as sp
 from simframe.integration import Scheme
 from dustpy.std import gas_f
+from scipy.special import gamma
+
 
 
 def boundary(sim):
@@ -285,7 +287,7 @@ def tabone2022(r, rc, alpha_ss, alpha_dw, leverarm, Mdisk):
     else:
         ksi = 1./(2*(leverarm-1.))
     
-    gas_surf_wind = Mdisk/(2. * np.pi * rc**2)*(r/rc)**(-1.+ksi) * np.exp(-r/rc)
+    gas_surf_wind = Mdisk/(2. * np.pi * rc**2)*(r/rc)**(-1.+ksi) * np.exp(-r/rc) / gamma(1+ksi)
 
     return gas_surf_wind
 

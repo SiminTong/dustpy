@@ -188,7 +188,7 @@ class Simulation(Frame):
         self.gas.Lambda = None
         self.gas.v.updater = ["wind", "visc", "tidal", "rad"]
         self.gas.updater = ["mu", "T", "alpha", "alpha_dw", "leverarm", "cs", "Hp", "nu", "nu_dw",
-                            "rho", "deltap", "torq_cutoff", "Lambda", "n", "mfp", "P", "eta", "S"]
+                            "rho", "deltap", "torq_cutoff", "Lambda", "n", "mfp", "P", "eta","torque", "S"]
 
         # Grid quantities
         self.grid = Group(self, description="Grid quantities")
